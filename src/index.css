@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-navy-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(60rem 40rem at 0% 0%, rgba(168, 85, 247, 0.22), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 100%, rgba(34, 229, 214, 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3358;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-navy-800/80 border border-white/5 backdrop-blur
+           transition-all duration-300 ease-out
+           hover:-translate-y-1 hover:border-neon-purple/30
+           hover:shadow-[0_12px_40px_-12px_rgba(168,85,247,0.35)];
+  }
+  .card-title {
+    @apply text-base font-semibold text-white;
+  }
+}
